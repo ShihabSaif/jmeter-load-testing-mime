@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="CRM_Sales_Order_And_Invoice">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group">
+        <intProp name="ThreadGroup.num_threads">500</intProp>
+        <intProp name="ThreadGroup.ramp_time">100</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="HTTP Cookie Manager" enabled="true">
+          <collectionProp name="CookieManager.cookies"/>
+          <boolProp name="CookieManager.clearEachIteration">false</boolProp>
+          <boolProp name="CookieManager.controlledByThreadGroup">false</boolProp>
+        </CookieManager>
+        <hashTree/>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Content-Type</stringProp>
+              <stringProp name="Header.value">application/json</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+        <CounterConfig guiclass="CounterConfigGui" testclass="CounterConfig" testname="customer_po_no">
+          <stringProp name="CounterConfig.start">10243</stringProp>
+          <stringProp name="CounterConfig.end">12000</stringProp>
+          <stringProp name="CounterConfig.incr">1</stringProp>
+          <stringProp name="CounterConfig.name">customer_po_no</stringProp>
+          <stringProp name="CounterConfig.format"></stringProp>
+          <boolProp name="CounterConfig.per_user">false</boolProp>
+        </CounterConfig>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="login" enabled="true">
+          <stringProp name="HTTPSampler.domain">10.204.148.131</stringProp>
+          <stringProp name="HTTPSampler.port">8069</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/web/session/authenticate</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,&#xd;
+  &quot;params&quot;: {&#xd;
+    &quot;db&quot;: &quot;crm_production&quot;,&#xd;
+    &quot;login&quot;: &quot;data.migration4&quot;,&#xd;
+    &quot;password&quot;: &quot;Livepass1234#&quot;&#xd;
+  }&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Sales Order Create" enabled="true">
+          <stringProp name="HTTPSampler.domain">10.204.148.131</stringProp>
+          <stringProp name="HTTPSampler.port">8069</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/web/dataset/call_kw/sale.order/create</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,&#xd;
+    &quot;method&quot;: &quot;call&quot;,&#xd;
+    &quot;params&quot;: {&#xd;
+        &quot;args&quot;: [&#xd;
+            {&#xd;
+                &quot;discount_type&quot;: &quot;percent&quot;,&#xd;
+                &quot;note&quot;: &quot;&quot;,&#xd;
+                &quot;warehouse_id&quot;: 1,&#xd;
+                &quot;picking_policy&quot;: &quot;direct&quot;,&#xd;
+                &quot;user_id&quot;: 3079,&#xd;
+                &quot;team_id&quot;: 1,&#xd;
+                &quot;company_id&quot;: 1,&#xd;
+                &quot;date_order&quot;: &quot;2026-03-11 05:15:26&quot;,&#xd;
+                &quot;partner_id&quot;: 102898,&#xd;
+                &quot;customer_po_no&quot;: &quot;${customer_po_no}&quot;,&#xd;
+                &quot;partner_invoice_id&quot;: 102898,&#xd;
+                &quot;partner_shipping_id&quot;: 102898,&#xd;
+                &quot;validity_date&quot;: &quot;2026-03-11&quot;,&#xd;
+                &quot;pricelist_id&quot;: 1,&#xd;
+                &quot;payment_term_id&quot;: 2,&#xd;
+                &quot;order_line&quot;: [&#xd;
+                    [&#xd;
+                        0,&#xd;
+                        &quot;virtual_3352&quot;,&#xd;
+                        {&#xd;
+                            &quot;sequence&quot;: 10,&#xd;
+                            &quot;product_uom_qty&quot;: 1,&#xd;
+                            &quot;price_unit&quot;: 17000,&#xd;
+                            &quot;discount&quot;: 0,&#xd;
+                            &quot;additional_price&quot;: 0,&#xd;
+                            &quot;fixed_discount&quot;: 0,&#xd;
+                            &quot;customer_lead&quot;: 0,&#xd;
+                            &quot;product_id&quot;: 473405,&#xd;
+                            &quot;layout_category_id&quot;: false,&#xd;
+                            &quot;name&quot;: &quot;1VM with AC &amp; Generator&quot;,&#xd;
+                            &quot;product_uom&quot;: 1,&#xd;
+                            &quot;analytic_tag_ids&quot;: [&#xd;
+                                [&#xd;
+                                    6,&#xd;
+                                    false,&#xd;
+                                    []&#xd;
+                                ]&#xd;
+                            ],&#xd;
+                            &quot;route_id&quot;: false,&#xd;
+                            &quot;tax_id&quot;: [&#xd;
+                                [&#xd;
+                                    6,&#xd;
+                                    false,&#xd;
+                                    []&#xd;
+                                ]&#xd;
+                            ]&#xd;
+                        }&#xd;
+                    ]&#xd;
+                ],&#xd;
+                &quot;discount_rate&quot;: 0,&#xd;
+                &quot;incoterm&quot;: false,&#xd;
+                &quot;tag_ids&quot;: [&#xd;
+                    [&#xd;
+                        6,&#xd;
+                        false,&#xd;
+                        []&#xd;
+                    ]&#xd;
+                ],&#xd;
+                &quot;client_order_ref&quot;: false,&#xd;
+                &quot;analytic_account_id&quot;: false,&#xd;
+                &quot;fiscal_position_id&quot;: false,&#xd;
+                &quot;origin&quot;: false,&#xd;
+                &quot;campaign_id&quot;: false,&#xd;
+                &quot;medium_id&quot;: false,&#xd;
+                &quot;source_id&quot;: false,&#xd;
+                &quot;opportunity_id&quot;: false&#xd;
+            }&#xd;
+        ],&#xd;
+        &quot;model&quot;: &quot;sale.order&quot;,&#xd;
+        &quot;method&quot;: &quot;create&quot;,&#xd;
+        &quot;kwargs&quot;: {&#xd;
+            &quot;context&quot;: {&#xd;
+                &quot;uid&quot;: 3079,&#xd;
+                &quot;tz&quot;: false,&#xd;
+                &quot;lang&quot;: &quot;en_US&quot;,&#xd;
+                &quot;params&quot;: {&#xd;
+                    &quot;action&quot;: 363&#xd;
+                }&#xd;
+            }&#xd;
+        }&#xd;
+    },&#xd;
+    &quot;id&quot;: &quot;1&quot;&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="result" enabled="true">
+            <stringProp name="JSONPostProcessor.referenceNames">result</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.result</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers"></stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+          </JSONPostProcessor>
+          <hashTree/>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="request_id" enabled="true">
+            <stringProp name="JSONPostProcessor.referenceNames">request_id</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.id</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers"></stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+          </JSONPostProcessor>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Sales Order Confirm" enabled="true">
+          <stringProp name="HTTPSampler.domain">10.204.148.131</stringProp>
+          <stringProp name="HTTPSampler.port">8069</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/web/dataset/call_kw/sale.order/action_confirm</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,&#xd;
+  &quot;method&quot;: &quot;call&quot;,&#xd;
+  &quot;params&quot;: {&#xd;
+    &quot;model&quot;: &quot;sale.order&quot;,&#xd;
+    &quot;method&quot;: &quot;action_confirm&quot;,&#xd;
+    &quot;args&quot;: [[${result}]],&#xd;
+    &quot;kwargs&quot;: {}&#xd;
+  }&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Invoice Initial" enabled="true">
+          <stringProp name="HTTPSampler.domain">10.204.148.131</stringProp>
+          <stringProp name="HTTPSampler.port">8069</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/web/dataset/call_kw/sale.advance.payment.inv/create</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,&#xd;
+    &quot;method&quot;: &quot;call&quot;,&#xd;
+    &quot;params&quot;: {&#xd;
+        &quot;args&quot;: [&#xd;
+            {&#xd;
+                &quot;product_id&quot;: false,&#xd;
+                &quot;deposit_account_id&quot;: false,&#xd;
+                &quot;deposit_taxes_id&quot;: [&#xd;
+                    [&#xd;
+                        6,&#xd;
+                        false,&#xd;
+                        []&#xd;
+                    ]&#xd;
+                ],&#xd;
+                &quot;amount&quot;: 0&#xd;
+            }&#xd;
+        ],&#xd;
+        &quot;model&quot;: &quot;sale.advance.payment.inv&quot;,&#xd;
+        &quot;method&quot;: &quot;create&quot;,&#xd;
+        &quot;kwargs&quot;: {&#xd;
+            &quot;context&quot;: {&#xd;
+                &quot;uid&quot;: 3079,&#xd;
+                &quot;tz&quot;: false,&#xd;
+                &quot;lang&quot;: &quot;en_US&quot;,&#xd;
+                &quot;params&quot;: {&#xd;
+                    &quot;action&quot;: 363&#xd;
+                },&#xd;
+                &quot;active_model&quot;: &quot;sale.order&quot;,&#xd;
+                &quot;active_id&quot;: &quot;${result}&quot;,&#xd;
+                &quot;active_ids&quot;: [&#xd;
+                    &quot;${result}&quot;&#xd;
+                ],&#xd;
+                &quot;search_disable_custom_filters&quot;: true&#xd;
+            }&#xd;
+        }&#xd;
+    },&#xd;
+    &quot;id&quot;: &quot;${request_id}&quot;&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="invoice_result" enabled="true">
+            <stringProp name="JSONPostProcessor.referenceNames">invoice_result</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.result</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers"></stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+          </JSONPostProcessor>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Invoice Create">
+          <stringProp name="HTTPSampler.domain">10.204.148.131</stringProp>
+          <stringProp name="HTTPSampler.port">8069</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/web/dataset/call_kw/sale.advance.payment.inv/create_invoices</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+ &quot;jsonrpc&quot;:&quot;2.0&quot;,&#xd;
+ &quot;method&quot;:&quot;call&quot;,&#xd;
+ &quot;params&quot;:{&#xd;
+   &quot;model&quot;:&quot;sale.advance.payment.inv&quot;,&#xd;
+   &quot;method&quot;:&quot;create_invoices&quot;,&#xd;
+   &quot;args&quot;:[${invoice_result}],&#xd;
+   &quot;kwargs&quot;:{&#xd;
+      &quot;context&quot;:{&#xd;
+         &quot;active_model&quot;:&quot;sale.order&quot;,&#xd;
+         &quot;active_ids&quot;:[${result}],&#xd;
+         &quot;active_id&quot;: &quot;${result}&quot;&#xd;
+      }&#xd;
+   }&#xd;
+ }&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

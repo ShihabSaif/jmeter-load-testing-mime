@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Test Plan">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Prepaid_mac_customer_billing">
+        <intProp name="ThreadGroup.num_threads">1000</intProp>
+        <intProp name="ThreadGroup.ramp_time">30</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+          <collectionProp name="HeaderManager.headers">
+            <elementProp name="" elementType="Header">
+              <stringProp name="Header.name">Content-Type</stringProp>
+              <stringProp name="Header.value">application/json</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="mac billing">
+          <stringProp name="HTTPSampler.domain">10.204.148.131</stringProp>
+          <stringProp name="HTTPSampler.port">8070</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/prepaid_mac_customer_billing</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,&#xd;
+    &quot;method&quot;: &quot;call&quot;,&#xd;
+    &quot;params&quot;: {},&#xd;
+    &quot;customer_username&quot;: &quot;927372&quot;,&#xd;
+    &quot;reseller_username&quot;: &quot;MMR25040020&quot;,&#xd;
+    &quot;billing_scheme&quot;: &quot;PrePaid&quot;,&#xd;
+    &quot;pkg_name&quot;: &quot;STL MiME Regular&quot;,&#xd;
+    &quot;realip_pkg_name&quot;: null,&#xd;
+    &quot;amount&quot;: 400.0,&#xd;
+    &quot;amount_without_profit&quot;: 400.0,&#xd;
+    &quot;profit_sharing_obj&quot;: {&#xd;
+        &quot;status&quot;: true,&#xd;
+        &quot;message&quot;: &quot;&quot;,&#xd;
+        &quot;data&quot;: [&#xd;
+            {&#xd;
+                &quot;package_name&quot;: &quot;STL MiME Regular&quot;,&#xd;
+                &quot;reseller&quot;: &quot;MMR25040020&quot;,&#xd;
+                &quot;profit_percentage&quot;: 50.0,&#xd;
+                &quot;payable_profit_percentage&quot;: 50.0,&#xd;
+                &quot;payable_profit_amount&quot;: 400.0,&#xd;
+                &quot;parent_percentage&quot;: 0.0,&#xd;
+                &quot;parent&quot;: &quot;&quot;,&#xd;
+                &quot;message&quot;: &quot;&quot;&#xd;
+            }&#xd;
+        ],&#xd;
+        &quot;total_payable_profit&quot;: 400.0&#xd;
+    },&#xd;
+    &quot;up_bandwidth_limit&quot;: &quot;60&quot;,&#xd;
+    &quot;up_bandwidth_unit&quot;: &quot;M&quot;,&#xd;
+    &quot;down_bandwidth_limit&quot;: &quot;60&quot;,&#xd;
+    &quot;down_bandwidth_unit&quot;: &quot;M&quot;,&#xd;
+    &quot;logged_username&quot;: &quot;MMR25040020&quot;,&#xd;
+    &quot;is_reward_package&quot;: false,&#xd;
+    &quot;bill_deduct_from_reseller&quot;: false,&#xd;
+    &quot;agreement_type&quot;: &quot;agreement_package_amount&quot;,&#xd;
+    &quot;service_status&quot;: &quot;regular&quot;,&#xd;
+    &quot;curr_valid_from&quot;: &quot;20260324105253&quot;,&#xd;
+    &quot;curr_valid_to&quot;: &quot;20260423235959&quot;,&#xd;
+    &quot;valid_from&quot;: &quot;20260324105253&quot;,&#xd;
+    &quot;valid_to&quot;: &quot;20260423235959&quot;,&#xd;
+    &quot;prorate_days&quot;: 31,&#xd;
+    &quot;id&quot;: 1&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
